@@ -55,15 +55,35 @@ paypal.me/briansune
 
 <img src="images/frame_color.png" width="600"/>
 
-# VCM Auto Focus Control
+# VCM Auto Focus Control CAM1302 - DW9718 (Success)
 
-Currently not used. Difficulties are encountered due to IIC read back data is puzzling.
+To control the VCM, user must power on via reg 0x00.
 
-Official OS and board do confirmed the VCM is functioning.
+Then setup the below registers settings.
+
+For 10-bit DAC registers are 0x02, 0x03.
+
+DAC 10bit <- Near focus higher value, far focus low value.
+
+## Simple i2c control
+
+```
+$ sudo i2cget -y 3 0x0c 0x01
+0x0c
+$ sudo i2cget -y 3 0x0c 0x02
+0x01
+$ sudo i2cget -y 3 0x0c 0x03
+0x90
+$ sudo i2cget -y 3 0x0c 0x04
+0x33
+$ sudo i2cget -y 3 0x0c 0x05
+0x60
+$ sudo i2cget -y 3 0x0c 0x10
+0x00
+```
 
 # ToDo
 
-- VCM should be supported, but i2c read back data is wrong!
 - Very simple no V4L2 driver is used and no Linux control layer is supported.
 - No frame buffering, current design can easily use more SDRAM space to hold CMOS capture frame.
 
